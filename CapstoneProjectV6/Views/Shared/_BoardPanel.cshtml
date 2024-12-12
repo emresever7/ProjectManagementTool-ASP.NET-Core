@@ -1,0 +1,45 @@
+﻿@model CapstoneProjectV6.Entity.Board
+
+<div class="panel">
+    <div class="page-content" style="padding-top:0px">
+              <div class="header-fluid">
+            <div class="boardname">
+                <a href="#">@Model.Title</a>
+            </div>
+            <nav class="custom-navbar">
+                <ul class="custom-list">
+                    <li class="custom-list-item"><a href="">Private</a></li>
+                    <li class="custom-list-item"><a href="">Board</a></li>
+                </ul>
+            </nav>
+
+            <nav class="custom-navbar">
+                <ul class="custom-list">
+                    <li class="custom-list-item"><a href="">Automations</a></li>
+                    <li class="custom-list-item"><a href="">Story-Points</a></li>
+                    <li class="custom-list-item"><a href="">Countdown</a></li>
+                    <li class="custom-list-item"><a href="">Members</a></li>
+                </ul>
+            </nav>
+            @if (User.IsInRole("Admin")) {
+                <nav class="custom-navbar panel-nav">
+                    <ul class="custom-list">
+                        <li class="custom-list-item">
+                            <a asp-controller="Board" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-dark">
+                                Edit
+                            </a>
+                        </li>
+                        <li class="custom-list-item">
+                            <a asp-controller="Board" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                                Delete
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+            
+        </div>
+          </div>
+      </div>
+
+

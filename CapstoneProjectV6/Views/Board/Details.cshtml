@@ -1,0 +1,89 @@
+﻿@model CapstoneProjectV6.Entity.Board
+
+@section sidebar {
+    <partial name="_Sidebar" />
+}
+
+@section boardPanel {
+    <partial name="_BoardPanel" />
+}
+
+<div class="page-content" style="background:@Model.Background">
+    <div class="board-area">
+
+
+@if (Model.Lists != null && Model.Lists.Any())
+{
+    @foreach (var list in Model.Lists)
+    {
+        <ul class="task-list">
+            <h5 class="list-header">@list.Name</h5>  
+                    @if (list.Cards != null && list.Cards.Any()) 
+                    {
+                        @foreach (var card in list.Cards)
+                        {
+
+                            <li class="task" onclick="location.href='@Url.Action("Details", "Card", new { id = card.Id })'">
+                                @card.Title
+                            </li>
+                            
+                        }
+                    }
+                    
+
+            <li class="task">
+                   
+                        <form asp-action="Create" asp-controller="Card" method="post">
+                            <input type="hidden" name="ListId" value="@list.Id" />
+
+                            <div class="form-group">
+                                <input type="text" name="Title" class="form-control" placeholder="Enter card title" />
+                            </div>
+                            @* <div class="form-group">
+                                <label for="CardDescription">Description</label>
+                                <textarea name="Description" class="form-control" placeholder="Enter card description"></textarea>
+                            </div> *@
+
+                            <button type="submit" class="btn btn-primary">Add Card</button>
+                        </form>
+                    </li>
+        </ul>
+                
+    }
+}
+@* else
+{
+    <p>No lists found.</p>
+} *@
+
+<form asp-action="Create" asp-controller="List" method="post">
+    <ul>
+    <input type="hidden" name="BoardId" value="@Model.Id" />
+    <div class="form-group">
+        <input type="text" name="Name" class="add-list" placeholder="Add another list" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Add List</button>
+            </ul>
+</form>
+
+@* <a asp-controller="List" asp-action="Create" asp-route-boardId="@Model.Id" class="btn btn-primary">
+    Create List
+</a> *@
+
+    </div>
+</div>
+
+@* <h3>Create New List</h3> *@
+@* <form asp-action="Create" asp-controller="List" method="post"> *@
+@*     <input type="hidden" name="BoardId" value="@Model.Id" /> *@
+@*     <div class="form-group"> *@
+@*         <label for="Name">List Name</label> *@
+@*         <input type="text" name="Name" class="form-control" required /> *@
+@*     </div> *@
+@*     <div class="form-group"> *@
+@*         <label for="Order">Order</label> *@
+@*         <input type="number" name="Order" class="form-control" required /> *@
+@*     </div> *@
+@*     <button type="submit" class="btn btn-primary">Add List</button> *@
+@* </form> *@
+

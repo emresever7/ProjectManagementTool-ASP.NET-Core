@@ -1,0 +1,56 @@
+﻿@model IEnumerable<CapstoneProjectV6.Models.AdminUserViewModel>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+}
+
+<div class="content">
+
+<h2>Kullanıcı Yönetimi</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Roller</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>
+                    @if (user.Roles != null && user.Roles.Count > 0)
+                    {
+                        @string.Join(", ", user.Roles)
+                    }
+                    else
+                    {
+                        <em>Hiçbir rol atanmamış</em>
+                    }
+                </td>
+                <td>
+                    <form asp-action="Delete" method="post" class="d-inline">
+                        <input type="hidden" name="userId" value="@user.UserId" />
+                        <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Role" asp-action="Index" class="btn btn-primary">Rolleri Yönet</a>
+</div>

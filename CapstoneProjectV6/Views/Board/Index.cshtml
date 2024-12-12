@@ -1,0 +1,32 @@
+﻿@model IEnumerable<CapstoneProjectV6.Entity.Board>
+
+@{
+    ViewData["Title"] = "My Boards";
+}
+
+<h2>My Boards</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Create New Board</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var board in Model)
+        {
+            <tr>
+                <td>@board.Title</td>
+                <td>@board.CreatedAt.ToShortDateString()</td>
+                @* <td>
+                    <a asp-action="Edit" asp-route-id="@board.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@board.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td> *@
+            </tr>
+        }
+    </tbody>
+</table>

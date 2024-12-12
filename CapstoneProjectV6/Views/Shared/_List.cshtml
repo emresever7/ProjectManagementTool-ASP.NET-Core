@@ -1,0 +1,30 @@
+﻿@model CapstoneProjectV6.Entity.List
+
+
+    @if (Model.Cards != null && Model.Cards.Any())
+    {
+        @foreach (var card in Model.Cards)
+        {
+            <li class="task">
+                @card.Title
+            </li>
+        }
+    }
+
+
+    <li class="task">
+
+        <form asp-action="Create" asp-controller="Card" method="post">
+            <input type="hidden" name="ListId" value="@Model.Id" />
+
+            <div class="form-group">
+                <input type="text" name="Title" class="form-control" placeholder="Enter card title" />
+            </div>
+            @* <div class="form-group">
+                                <label for="CardDescription">Description</label>
+                                <textarea name="Description" class="form-control" placeholder="Enter card description"></textarea>
+                            </div> *@
+
+            <button type="submit" class="btn btn-primary">Add Card</button>
+        </form>
+    </li>

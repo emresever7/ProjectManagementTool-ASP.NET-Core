@@ -1,0 +1,46 @@
+﻿@model CapstoneProjectV6.Entity.Board
+
+@{
+    ViewData["Title"] = "Create Board";
+}
+
+@section sidebar {
+    <partial name="_Sidebar" />
+}
+<div class="page-content">
+<div class="content">
+
+<h2>Create Board</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="WorkspaceId" value="@ViewBag.WorkspaceId"/>
+    <div class="form-group">
+        <label asp-for="Title" class="control-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Background" class="control-label"></label>
+        <select asp-for="Background" class="options" size="5">
+                    <option value="#4F9CC6" style="background:#4F9CC6"></option>
+                    <option value="#8EB158" style="background:#8EB158"></option>
+                    <option value="#A41F0D" style="background:#A41F0D"></option>
+                    <option value="#FCC35A" style="background:#FCC35A"></option>
+                    <option value="linear-gradient(#194760, #A0E9BD)" style="background:linear-gradient(#194760, #A0E9BD)"></option>
+                    <option value="linear-gradient(#403573, #E5EBAE)" style="background:linear-gradient(#403573, #E5EBAE)"></option>
+        </select>
+        <span asp-validation-for="Background" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+</div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

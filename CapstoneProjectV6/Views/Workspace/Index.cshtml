@@ -1,0 +1,63 @@
+﻿@model IEnumerable<CapstoneProjectV6.Entity.Workspace>
+
+@{
+    ViewData["Title"] = "My Workspaces";
+}
+
+@section sidebar {
+    <partial name="_Sidebar" />
+}
+
+<div class="page-content">
+<div class="content">
+<h2>My Workspaces</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Create New Workspace</a>
+
+@foreach (var workspace in Model) {
+    <h4><a asp-action="Details" asp-route-id="@workspace.Id">@workspace.Name</a></h4>
+    <div class="workspace">
+            @foreach (var board in workspace.Boards)
+            {
+                <a asp-action="Details" asp-controller="Board" asp-route-id="@board.Id">
+                    <div class="box" style="background:@board.Background; padding:1em">@board.Title</div>
+                </a>
+            }
+                <a asp-action="Create" asp-controller="Board" asp-route-workspaceId="@workspace.Id" class="create-box">Create New Board</a>
+
+    </div>
+}
+
+
+
+@* <table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var workspace in Model)
+        {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@workspace.Id">@workspace.Name</a></td>
+                    <td>@workspace.Description</td>
+                    <td>@workspace.CreatedAt.ToShortDateString()</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@workspace.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@workspace.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                <tr>
+                @foreach (var board in workspace.Boards)
+                {
+                    <td style="background:@board.Background; padding:1em">@board.Title</td>
+                }
+                </tr>
+        }
+    </tbody>
+</table> *@
+</div>
+</div>

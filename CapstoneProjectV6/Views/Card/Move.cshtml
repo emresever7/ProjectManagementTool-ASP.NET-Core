@@ -1,0 +1,15 @@
+﻿@model CapstoneProjectV6.Entity.Card
+
+
+<form asp-action="Move" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label>Select Target List</label>
+        <select asp-for="ListId" class="form-control">
+            
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Move</button>
+</form>

@@ -1,0 +1,31 @@
+﻿@model CapstoneProjectV6.Entity.Board
+
+<h2>Edit Board</h2>
+
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Edit">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="WorkspaceId" />
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Background"></label>
+        <input asp-for="Background" class="form-control" />
+        <span asp-validation-for="Background" class="text-danger"></span>
+    </div>
+
+    @* <div class="form-group">
+        <label asp-for="WorkspaceId" class="control-label"></label>
+        <select asp-for="WorkspaceId" class="form-control" asp-items="@(new SelectList(ViewBag.Workspaces, "Id", "Name"))"></select>
+        <span asp-validation-for="WorkspaceId" class="text-danger"></span>
+    </div> *@
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Details" asp-controller="Board" asp-route-id="@Model.Id" class="btn btn-secondary">Cancel</a>
+</form>

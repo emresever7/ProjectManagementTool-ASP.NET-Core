@@ -1,0 +1,52 @@
+﻿@using CapstoneProjectV6.Entity
+@model List<Workspace>
+
+@{
+    ViewData["Title"] = "List";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+
+@foreach (var workspace in Model)
+{
+        <div class="workspace">
+            <h3>@workspace.Name</h3>
+            <p>@workspace.Description</p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Board Title</th>
+                        <th>Background</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @if (workspace.Boards != null && workspace.Boards.Any())
+                {
+                    @foreach (var board in workspace.Boards)
+                    {
+                        <tr>
+                            <td>@board.Title</td>
+                            <td>@board.Background</td>
+                            <td>@board.CreatedAt.ToString("yyyy-MM-dd")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                        <tr>
+                            <td colspan="3">No Boards available in this Workspace.</td>
+                        </tr>
+                }
+                </tbody>
+            </table>
+
+            <!-- Yeni Board Oluşturma Butonu -->
+            <a class="btn btn-primary" asp-action="Create" asp-controller="Board" asp-route-workspaceId="@workspace.Id">Create New Board</a>
+        </div>
+}
